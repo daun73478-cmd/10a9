@@ -12,7 +12,7 @@
 :root[data-theme=dark]{--bg:#141b26;--card:#202a39;--ink:#eef2f7;--hot:#a970ee;--ok:#35b577;--bad:#ee6a5f;--line:#3a485c;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.4 "Baloo 2",system-ui,sans-serif}
-main{max-width:900px;margin:auto;padding:16px}
+main{max-width:1500px;margin:auto;padding:16px}
 h1{margin:0 0 8px;font-size:2rem;font-weight:800;color:var(--hot)}
 textarea{width:100%;height:220px;padding:12px;font:inherit;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:12px}
 button{font:800 1rem "Baloo 2",system-ui,sans-serif;padding:10px 18px;border:0;border-radius:10px;background:var(--hot);color:#fff;cursor:pointer}
@@ -38,7 +38,7 @@ canvas{width:100%;display:block;border-radius:14px;background:#7fbf7a;margin:10p
 </section>
 <section id="game" hidden>
 <div class="row"><button id="go">Thả yêu quái</button><button id="reset">Chơi lại</button><b id="stat"></b></div>
-<canvas id="cv" width="800" height="500" aria-label="Sân trường"></canvas>
+<canvas id="cv" width="1200" height="700" aria-label="Sân trường"></canvas>
 <p id="msg" aria-live="polite"></p>
 </section>
 </main>
@@ -69,7 +69,7 @@ $('start').onclick=()=>{
  const n=$('names').value.split(/[\n,;]+/).map(s=>s.trim()).filter(Boolean);
  if(n.length<2){$('err').textContent='Hãy nhập ít nhất 2 tên.';return}
  try{localStorage.setItem('lop',$('names').value)}catch(e){}
- S=n.map(name=>({name,x:rnd(60,740),y:rnd(60,450),vx:rnd(-.6,.6),vy:rnd(-.6,.6),asked:false,caged:false}));
+ S=n.map(name=>({name,x:rnd(60,1140),y:rnd(60,650),vx:rnd(-.6,.6),vy:rnd(-.6,.6),asked:false,caged:false}));
  score=0;deck=[];M=null;busy=false;shots=[];$('go').disabled=false;
  $('setup').hidden=true;$('game').hidden=false;$('err').textContent='';
  $('msg').textContent='Bấm “Thả yêu quái” để bắt đầu trận chiến.';stat();
@@ -81,7 +81,7 @@ $('go').onclick=()=>{
  busy=true;$('go').disabled=true;
  target=left[Math.random()*left.length|0];
  const side=Math.random()<.5;
- M={x:side?-30:830,y:rnd(50,450),speed:3.2,fake:mix(S.filter(s=>s!==target&&!s.caged)).slice(0,4)};
+ M={x:side?-30:1230,y:rnd(50,650),speed:3.2,fake:mix(S.filter(s=>s!==target&&!s.caged)).slice(0,4)};
  $('msg').textContent='Yêu quái xâm nhập! Cả lớp bắn trả, nhưng yêu quái không hề hấn gì!';
 };
 function ask(){
@@ -146,17 +146,17 @@ function dog(x,y){
 function label(t,x,y){c.font='800 15px "Baloo 2",sans-serif';c.lineWidth=4;c.strokeStyle='#fff';c.strokeText(t,x,y);c.fillStyle='#1d2b3a';c.fillText(t,x,y)}
 function loop(){
  requestAnimationFrame(loop);if(!S.length)return;
- c.textAlign='center';c.textBaseline='middle';c.clearRect(0,0,800,500);
- emoji('🏫',400,40,54);emoji('🌳',40,40,40);emoji('🌳',760,460,40);
+ c.textAlign='center';c.textBaseline='middle';c.clearRect(0,0,1200,700);
+ emoji('🏫',600,40,54);emoji('🌳',40,40,40);emoji('🌳',1160,660,40);
  const chasing=M&&$('modal').hidden;
  let cage=0;
  for(const s of S){
-  if(s.caged){const i=cage++,x=45+(i%10)*78,y=470-Math.floor(i/10)*50;emoji('💀',x,y-12,24);label(s.name,x,y+12);continue}
+  if(s.caged){const i=cage++,x=45+(i%15)*78,y=670-Math.floor(i/15)*50;emoji('💀',x,y-12,24);label(s.name,x,y+12);continue}
   if($('modal').hidden){
    s.x+=s.vx;s.y+=s.vy;
    if(M){const dx=s.x-M.x,dy=s.y-M.y,d=Math.hypot(dx,dy)||1;if(d<170){const f=1.2;s.x+=dx/d*f;s.y+=dy/d*f}}
-   if(s.x<30||s.x>770)s.vx*=-1;if(s.y<30||s.y>440)s.vy*=-1;
-   s.x=Math.max(30,Math.min(770,s.x));s.y=Math.max(30,Math.min(440,s.y));
+   if(s.x<30||s.x>1170)s.vx*=-1;if(s.y<30||s.y>640)s.vy*=-1;
+   s.x=Math.max(30,Math.min(1170,s.x));s.y=Math.max(30,Math.min(640,s.y));
    if(chasing&&s!==target&&Math.random()<.02)shots.push({x:s.x+(M.x<s.x?-28:28),y:s.y-4,life:90});
   }
   person(s,S.indexOf(s));label(s.name,s.x,s.y+30);
